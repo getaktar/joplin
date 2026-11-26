@@ -2,13 +2,13 @@ import { ChatMessage, ChatOptions, SearchOptions, SearchResult } from './types';
 /**
  * Provides access to AI models configured by the user. The active provider
  * (Joplin Cloud AI, OpenAI-compatible, or Anthropic) and the model are picked
- * by the user in the Joplin settings — plugins inherit whichever is active.
+ * by the user in the Joplin settings - plugins inherit whichever is active.
  *
  * AI is disabled by default. The user must enable it in the settings, and
  * separately grant permission to use a remote (cloud-hosted) provider before
  * any plugin call will succeed.
  *
- * If the user is signed into Joplin Cloud, AI works zero-config — they only
+ * If the user is signed into Joplin Cloud, AI works zero-config - they only
  * need to flip the master toggle on.
  *
  * <span class="platform-desktop">desktop</span>
@@ -50,7 +50,7 @@ export default class JoplinAi {
      *
      * The `query` is either plain text (which gets embedded internally) or
      * `{ noteId }`, which reuses the note's already-indexed chunks as the
-     * query — useful for "find related notes" / tag suggestion / semantic
+     * query - useful for "find related notes" / tag suggestion / semantic
      * graph use cases without spending another embedding pass.
      *
      * The `scope` restricts the search: `'all'` (default), `'note'`,
@@ -59,7 +59,7 @@ export default class JoplinAi {
      *
      * The `relevance` preset controls how strict the match is:
      * `'strict' | 'normal' | 'loose'`. Joplin owns the mapping from preset
-     * to model-specific (k, minScore) — plugins write against the preset
+     * to model-specific (k, minScore) - plugins write against the preset
      * and stay compatible when the bundled model changes.
      *
      * Throws when AI features are disabled or no embedding provider is

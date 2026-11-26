@@ -981,7 +981,7 @@ export interface ChatMessage {
 
 /**
  * Optional parameters for a chat call. The active model and provider are
- * controlled by the user in the Joplin settings — plugins cannot pick a model.
+ * controlled by the user in the Joplin settings - plugins cannot pick a model.
  */
 export interface ChatOptions {
 	/** Sampling temperature, typically between 0 and 1. Provider default if omitted. */
@@ -992,7 +992,7 @@ export interface ChatOptions {
 
 /**
  * Relevance preset for semantic search. Maps internally to model-specific
- * `(k, minScore)` tuning — the preset is the public contract so plugins keep
+ * `(k, minScore)` tuning - the preset is the public contract so plugins keep
  * working when the bundled embedding model changes.
  */
 export type SearchRelevance = 'strict' | 'normal' | 'loose';
@@ -1001,7 +1001,7 @@ export type SearchRelevance = 'strict' | 'normal' | 'loose';
  * Where to look for matches.
  *
  * - `all`: every indexed note (default).
- * - `note`: a single note (rarely useful directly — mainly an internal
+ * - `note`: a single note (rarely useful directly - mainly an internal
  *   building block).
  * - `folder`: all notes in the given folder (a "notebook" in the UI).
  * - `tag`: all notes tagged with the given tag.
@@ -1016,7 +1016,7 @@ export type SearchScope =
 
 /**
  * What to search for: free text (embedded internally), or an existing note
- * whose stored chunks are reused as the query — useful for "related notes",
+ * whose stored chunks are reused as the query - useful for "related notes",
  * tag suggestions, and graph-style use cases without a second embedding pass.
  */
 export type SearchQuery =
@@ -1041,7 +1041,7 @@ export interface SearchResult {
 	chunkText: string;
 	/**
 	 * Cosine similarity in `[0, 1]`. Higher means more similar. Plugins should
-	 * use this for ranking but not as an absolute threshold — that's what the
+	 * use this for ranking but not as an absolute threshold - that's what the
 	 * `relevance` preset is for.
 	 */
 	score: number;
