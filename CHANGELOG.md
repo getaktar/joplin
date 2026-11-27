@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Published on npm as `@getaktar/joplin-plugin-aktar`, next to the other Aktar packages.
+- Cmd+V (Ctrl+V) uploads an image on the clipboard: Joplin's paste key reads the clipboard itself, so the plugin takes the key in the Markdown editor.
+
 ## 0.1.0
 
 First version.

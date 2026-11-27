@@ -40,7 +40,7 @@ const manifest = readJSON(manifestPath);
 const pkg = readJSON(packagePath);
 if (!manifest.id) throw new Error('The manifest has no plugin ID');
 if (manifest.version !== pkg.version) throw new Error(`package.json (${pkg.version}) and the manifest (${manifest.version}) have different versions`);
-if (!pkg.name.startsWith('joplin-plugin-')) console.warn('To publish, the package name has to start with "joplin-plugin-".');
+if (!pkg.name.replace(/^@[^/]+\//, '').startsWith('joplin-plugin-')) console.warn('To publish, the package name has to start with "joplin-plugin-".');
 if (!pkg.keywords?.includes('joplin-plugin')) console.warn('To publish, the package keywords have to include "joplin-plugin".');
 
 rmSync(dist, { recursive: true, force: true });

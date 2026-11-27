@@ -1,7 +1,10 @@
 {
-  "name": "joplin-plugin-aktar",
-  "version": "0.1.0",
+  "name": "@getaktar/joplin-plugin-aktar",
+  "version": "0.1.1",
   "description": "Paste or drop files into a Joplin note and get links from your own S3, Cloudflare R2 or Backblaze B2 bucket.",
+  "publishConfig": {
+    "access": "public"
+  },
   "license": "MIT",
   "author": "Mert Topuz",
   "homepage": "https://getaktar.com",
