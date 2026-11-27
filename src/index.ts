@@ -14,7 +14,7 @@ import { looksLikeTransferLink } from './core/transfer.ts';
 import { errorMessage, presetDisplayName, PROVIDER_PRESETS, presetDefaultRegion, type DestinationConfig } from './core/types.ts';
 import { markdownLink, marker, replaceMarker } from './links.ts';
 import { setLanguage } from './locales/language.ts';
-import type { EditorMessage, EditorStatus, UploadReply } from './messages.ts';
+import type { EditorMessage, EditorStatus, UploadReply, ClipboardReply } from './messages.ts';
 import { nodeHttp } from './nodeHttp.ts';
 import { addFromTransfer, checkDestination, manualDestination, saveManual, transferErrorMessage, type ManualFields } from './setup.ts';
 import { DestinationStore } from './store/destinations.ts';
@@ -134,7 +134,7 @@ joplin.plugins.register({
       }
     };
 
-    const onEditorMessage = async (message: EditorMessage): Promise<EditorStatus | UploadReply | null> => {
+    const onEditorMessage = async (message: EditorMessage): Promise<EditorStatus | UploadReply | ClipboardReply | null> => {
       switch (message.type) {
         case 'status':
           return { ready: Boolean(readyDestination()), paste: uploadSettings.pasteUpload, drop: uploadSettings.dropUpload, language };
@@ -147,6 +147,14 @@ joplin.plugins.register({
         case 'failed':
           void toast(t('Couldn’t read {0}.', message.filename), ToastType.Error);
           return { ok: false, text: marker(message.id, t('Couldn’t read {0}.', message.filename)) };
+        case 'clipboard': {
+          if (await joplin.clipboard.readText()) return { image: null };
+          const match = /^data:([^;,]+);base64,(.+)$/s.exec((await joplin.clipboard.readImage()) ?? '');
+          return match ? { image: match[2], type: match[1] } : { image: null };
+        }
+        case 'nativePaste':
+          await joplin.commands.execute('textPaste');
+          return null;
         case 'gone': {
           // The editor shows another note now: the marker is in the one it was put in.
           const noteId = markerNotes.get(message.id);
@@ -413,7 +421,7 @@ joplin.plugins.register({
           try {
             await command.execute();
           } catch (error) {
-            console.error(`Aktar: ${command.name} failed`, error);
+            console.error('Aktar: %s failed', command.name, error);
             await toast(errorMessage(error), ToastType.Error);
           }
         },

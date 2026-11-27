@@ -11,7 +11,7 @@ Paste or drop a screenshot or any file into a note and get a link from **your ow
 - **Same rules as the Aktar apps:** path templates, `{short}` codes that never replace another file, and destinations moved over with a transfer code.
 - **Aktar app on desktop:** connect to Aktar for Mac or Windows and uploads go through it, with its keys, history and hooks. Joplin never sees the keys.
 
-Desktop only (Joplin 3.7 and later). Paste and drop are handled in the Markdown editor; in the Rich Text editor, Joplin attaches pasted files as usual, and the upload command works in both.
+Desktop only (Joplin 3.7 and later). Paste and drop are handled in the Markdown editor. Cmd+V (Ctrl+V) uploads an image on the clipboard; the Edit menu's and the right-click menu's Paste keep Joplin's own paste. In the Rich Text editor, Joplin attaches pasted files as usual, and the upload command works in both.
 
 ## Setup
 

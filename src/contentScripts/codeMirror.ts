@@ -3,8 +3,8 @@ import type { EditorView } from '@codemirror/view';
 import { uploadIntoEditor, type MarkerEditor } from '../editor/flow.ts';
 import { findMarker } from '../links.ts';
 import { setLanguage } from '../locales/language.ts';
-import type { EditorMessage, EditorStatus, UploadReply } from '../messages.ts';
-import { bytesToBase64 } from '../base64.ts';
+import type { ClipboardReply, EditorMessage, EditorStatus, UploadReply } from '../messages.ts';
+import { base64ToBytes, bytesToBase64 } from '../base64.ts';
 import { pastedName } from '../links.ts';
 
 interface ContentScriptContext {
@@ -102,6 +102,35 @@ export default (context: ContentScriptContext) => ({
         event.preventDefault();
         event.stopPropagation();
         run(files, null);
+      },
+      true,
+    );
+
+    // Joplin's Cmd/Ctrl+V runs its own Paste command, which reads the
+    // clipboard itself and never fires a paste event with files. So the key
+    // is taken here: an image on the clipboard goes to the bucket, anything
+    // else is handed back to Joplin's Paste.
+    const mac = /Mac/i.test(navigator.platform);
+    view.dom.addEventListener(
+      'keydown',
+      (event: KeyboardEvent) => {
+        const modifier = mac ? event.metaKey && !event.ctrlKey : event.ctrlKey && !event.metaKey;
+        if (!modifier || event.shiftKey || event.altKey || event.key.toLowerCase() !== 'v' || event.defaultPrevented || event.isComposing) return;
+        if (!status.ready || !status.paste) {
+          void refresh();
+          return;
+        }
+        event.preventDefault();
+        event.stopPropagation();
+        void (async () => {
+          const reply = (await context.postMessage({ type: 'clipboard' }).catch(() => null)) as ClipboardReply | null;
+          if (reply?.image) {
+            const type = reply.type ?? 'image/png';
+            run([new File([base64ToBytes(reply.image) as BlobPart], 'image', { type })], null);
+          } else {
+            await context.postMessage({ type: 'nativePaste' });
+          }
+        })().catch((error) => console.error('Aktar: paste failed', error));
       },
       true,
     );
