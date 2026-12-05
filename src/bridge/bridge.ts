@@ -17,6 +17,20 @@ export type BridgeState =
   | { kind: 'notRunning' }
   | { kind: 'error'; message: string };
 
+/** What an app destination that isn't S3 is called, or null for S3. */
+export function appKindName(kind: string | undefined): string | null {
+  switch (kind) {
+    case 'http':
+      return t('Custom Uploader');
+    case 'webdav':
+      return 'WebDAV';
+    case 'sftp':
+      return 'SFTP';
+    default:
+      return null;
+  }
+}
+
 /** Only the token format the apps hand out: hex, 32 to 128 characters. */
 export function isAppToken(text: string): boolean {
   return /^[0-9a-f]{32,128}$/i.test(text.trim());
@@ -131,9 +145,10 @@ export class AppBridge {
     for (const app of destinations) {
       const id = app.id.toUpperCase();
       const existing = current.find((d) => d.id.toUpperCase() === id);
+      const appKind = app.kind && app.kind !== 's3' ? app.kind : undefined;
       if (existing) {
-        if (existing.name !== app.name || existing.bucket !== app.bucket || existing.publicBaseURL !== app.publicBaseURL || !existing.fromApp) {
-          Object.assign(existing, { name: app.name, bucket: app.bucket, publicBaseURL: app.publicBaseURL, fromApp: true });
+        if (existing.name !== app.name || existing.bucket !== app.bucket || existing.publicBaseURL !== app.publicBaseURL || !existing.fromApp || existing.appKind !== appKind) {
+          Object.assign(existing, { name: app.name, bucket: app.bucket, publicBaseURL: app.publicBaseURL, fromApp: true, appKind });
           changed = true;
         }
         continue;
@@ -150,6 +165,7 @@ export class AppBridge {
         objectPathTemplate: DEFAULT_KEY_TEMPLATE,
         forcePathStyle: false,
         fromApp: true,
+        ...(appKind ? { appKind } : {}),
       };
       current.push(destination);
       changed = true;

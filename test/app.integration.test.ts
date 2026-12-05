@@ -24,7 +24,10 @@ test('connecting adopts the app’s destinations and uploads go through it', asy
     const bridge = new AppBridge(backend, store, http);
     const state = await bridge.save(TOKEN, app.port);
     assert.equal(state.kind, 'connected');
-    assert.deepEqual(store.all().map((d) => [d.id, d.preset, d.fromApp]), [['D1', 'cloudflareR2', true], ['D2', 'customS3', true]]);
+    assert.deepEqual(
+      store.all().map((d) => [d.id, d.preset, d.fromApp, d.appKind]),
+      [['D1', 'cloudflareR2', true, undefined], ['D2', 'customS3', true, undefined], ['D3', 'customS3', true, 'http']],
+    );
     assert.equal(store.defaultDestination()?.id, 'D2', 'the app’s default');
     assert.equal(backend.secrets.get('app-token'), TOKEN);
     assert.equal(app.withOrigin, 0, 'requests look like a program’s, not a page’s');

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Destinations from the Aktar app that aren't S3 buckets are labelled as what they are: Custom Uploader, WebDAV or SFTP.
+
 ## 0.1.1
 
 - Published on npm as `@getaktar/joplin-plugin-aktar`, next to the other Aktar packages.

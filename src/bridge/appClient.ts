@@ -33,6 +33,8 @@ export interface AppStatus {
 export interface AppDestination {
   id: string;
   name: string;
+  /** "s3", "webdav", "sftp" or "http" (a Custom Uploader). Older apps leave it out: "s3". */
+  kind?: string;
   provider: string;
   providerName: string;
   bucket: string;

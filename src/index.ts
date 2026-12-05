@@ -5,7 +5,7 @@ import { promises as fs } from 'node:fs';
 import { basename, join } from 'node:path';
 
 import { base64ToBytes } from './base64.ts';
-import { AppBridge, isAppToken, validPort } from './bridge/bridge.ts';
+import { AppBridge, appKindName, isAppToken, validPort } from './bridge/bridge.ts';
 import { DEFAULT_PORT } from './bridge/appClient.ts';
 import { cliConfigPath } from './bridge/cliConfig.ts';
 import { t } from './core/i18n.ts';
@@ -266,8 +266,12 @@ joplin.plugins.register({
       }
     };
 
+    const throughApp = (d: DestinationConfig) => {
+      const kindName = appKindName(d.appKind);
+      return kindName ? t('{0}, through the Aktar app', kindName) : t('through the Aktar app');
+    };
     const describeDestination = (d: DestinationConfig) =>
-      d.fromApp && !store.hasKeys(d.id) ? t('through the Aktar app') : store.hasKeys(d.id) ? presetDisplayName(d.preset) : t('keys missing on this computer');
+      d.fromApp && !store.hasKeys(d.id) ? throughApp(d) : store.hasKeys(d.id) ? presetDisplayName(d.preset) : t('keys missing on this computer');
 
     const chooseDestination = async () => {
       if (bridge.configured) await bridge.refresh();
@@ -284,7 +288,7 @@ joplin.plugins.register({
             label: t('Destination'),
             type: 'radio',
             value: store.defaultDestination()?.id,
-            options: all.map((d) => ({ value: d.id, label: d.name, hint: `${describeDestination(d)} · ${d.publicBaseURL}` })),
+            options: all.map((d) => ({ value: d.id, label: d.name, hint: d.publicBaseURL ? `${describeDestination(d)} · ${d.publicBaseURL}` : describeDestination(d) })),
           },
         ],
         buttons: [

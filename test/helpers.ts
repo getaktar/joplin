@@ -60,6 +60,7 @@ export async function startFakeApp(token: string, options: { impostor?: boolean 
   const destinations = [
     { id: 'd1', name: 'Screenshots', provider: 'cloudflareR2', providerName: 'Cloudflare R2', bucket: 'shots', publicBaseURL: 'https://shots.example.com', isDefault: false },
     { id: 'D2', name: 'Files', provider: 'somethingNew', providerName: 'New', bucket: 'files', publicBaseURL: 'https://files.example.com', isDefault: true },
+    { id: 'D3', name: 'Uploader', kind: 'http', provider: 'customHTTP', providerName: 'Custom Uploader', bucket: '', publicBaseURL: '', isDefault: false },
   ];
   app.server = createHttpServer(async (request, response) => {
     const url = new URL(request.url ?? '/', 'http://127.0.0.1');
