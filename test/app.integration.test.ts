@@ -5,7 +5,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { AppBridge } from '../src/bridge/bridge.ts';
+import { AppBridge, appKindName } from '../src/bridge/bridge.ts';
 import { nodeHttp } from '../src/nodeHttp.ts';
 import { DestinationStore } from '../src/store/destinations.ts';
 import { Uploads } from '../src/uploads.ts';
@@ -26,7 +26,11 @@ test('connecting adopts the app’s destinations and uploads go through it', asy
     assert.equal(state.kind, 'connected');
     assert.deepEqual(
       store.all().map((d) => [d.id, d.preset, d.fromApp, d.appKind]),
-      [['D1', 'cloudflareR2', true, undefined], ['D2', 'customS3', true, undefined], ['D3', 'customS3', true, 'http']],
+      [['D1', 'cloudflareR2', true, undefined], ['D2', 'customS3', true, undefined], ['D3', 'customS3', true, 'http'], ['D4', 'customS3', true, 'webdav']],
+    );
+    assert.deepEqual(
+      store.all().map((d) => appKindName(d.appKind, d.appProvider)),
+      [null, null, 'Custom Uploader', 'Nextcloud'],
     );
     assert.equal(store.defaultDestination()?.id, 'D2', 'the app’s default');
     assert.equal(backend.secrets.get('app-token'), TOKEN);

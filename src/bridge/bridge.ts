@@ -17,8 +17,20 @@ export type BridgeState =
   | { kind: 'notRunning' }
   | { kind: 'error'; message: string };
 
-/** What an app destination that isn't S3 is called, or null for S3. */
-export function appKindName(kind: string | undefined): string | null {
+/**
+ * What an app destination that isn't S3 is called, or null for S3 (and for
+ * a kind this version doesn't know): its preset when that says more (FTPS,
+ * Nextcloud, Imgur), else its kind.
+ */
+export function appKindName(kind: string | undefined, provider?: string): string | null {
+  switch (provider) {
+    case 'ftps':
+      return 'FTPS';
+    case 'nextcloud':
+      return 'Nextcloud';
+    case 'imgur':
+      return 'Imgur';
+  }
   switch (kind) {
     case 'http':
       return t('Custom Uploader');
@@ -26,6 +38,18 @@ export function appKindName(kind: string | undefined): string | null {
       return 'WebDAV';
     case 'sftp':
       return 'SFTP';
+    case 'ftp':
+      return 'FTP';
+    case 'scp':
+      return 'SCP';
+    case 'github':
+      return 'GitHub';
+    case 'immich':
+      return 'Immich';
+    case 'pcloud':
+      return 'pCloud';
+    case 'local':
+      return t('Folder');
     default:
       return null;
   }
@@ -146,9 +170,11 @@ export class AppBridge {
       const id = app.id.toUpperCase();
       const existing = current.find((d) => d.id.toUpperCase() === id);
       const appKind = app.kind && app.kind !== 's3' ? app.kind : undefined;
+      // The preset (or the custom uploader's provider), for the name: FTPS, Nextcloud, Imgur.
+      const appProvider = appKind ? app.uploadProvider || app.provider || undefined : undefined;
       if (existing) {
-        if (existing.name !== app.name || existing.bucket !== app.bucket || existing.publicBaseURL !== app.publicBaseURL || !existing.fromApp || existing.appKind !== appKind) {
-          Object.assign(existing, { name: app.name, bucket: app.bucket, publicBaseURL: app.publicBaseURL, fromApp: true, appKind });
+        if (existing.name !== app.name || existing.bucket !== app.bucket || existing.publicBaseURL !== app.publicBaseURL || !existing.fromApp || existing.appKind !== appKind || existing.appProvider !== appProvider) {
+          Object.assign(existing, { name: app.name, bucket: app.bucket, publicBaseURL: app.publicBaseURL, fromApp: true, appKind, appProvider });
           changed = true;
         }
         continue;
@@ -166,6 +192,7 @@ export class AppBridge {
         forcePathStyle: false,
         fromApp: true,
         ...(appKind ? { appKind } : {}),
+        ...(appProvider ? { appProvider } : {}),
       };
       current.push(destination);
       changed = true;

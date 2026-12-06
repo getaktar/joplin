@@ -267,7 +267,7 @@ joplin.plugins.register({
     };
 
     const throughApp = (d: DestinationConfig) => {
-      const kindName = appKindName(d.appKind);
+      const kindName = appKindName(d.appKind, d.appProvider);
       return kindName ? t('{0}, through the Aktar app', kindName) : t('through the Aktar app');
     };
     const describeDestination = (d: DestinationConfig) =>

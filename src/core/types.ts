@@ -69,8 +69,10 @@ export interface DestinationConfig {
   private?: boolean;
   /** Came from the Aktar app on a desktop; used through it there. */
   fromApp?: boolean;
-  /** The app's kind for a destination that isn't S3: "webdav", "sftp" or "http" (a Custom Uploader). */
+  /** The app's kind for a destination that isn't S3: "webdav", "sftp", "http" (a Custom Uploader), "ftp", "scp", "github", "immich", "pcloud" or "local". */
   appKind?: string;
+  /** The app's preset for it, or its custom uploader's provider, when that names it better: "ftps", "nextcloud", "imgur". */
+  appProvider?: string;
 }
 
 export interface StorageCredentials {

@@ -33,13 +33,20 @@ export interface AppStatus {
 export interface AppDestination {
   id: string;
   name: string;
-  /** "s3", "webdav", "sftp" or "http" (a Custom Uploader). Older apps leave it out: "s3". */
+  /**
+   * "s3", "webdav", "sftp", "http" (a Custom Uploader), and from Mac 0.28.0 /
+   * desktop 0.22.0 "ftp", "scp", "github", "immich", "pcloud" and "local" (a
+   * folder). Older apps leave it out: "s3".
+   */
   kind?: string;
+  /** The preset: "nextcloud" for a WebDAV kind, "ftps" for an FTP one... */
   provider: string;
   providerName: string;
   bucket: string;
   publicBaseURL: string;
   isDefault: boolean;
+  /** A custom uploader set up from the app's list ("imgur"); null otherwise. */
+  uploadProvider?: string | null;
 }
 
 export interface AppUpload {

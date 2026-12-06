@@ -2,7 +2,9 @@
 
 ## Unreleased
 
-- Destinations from the Aktar app that aren't S3 buckets are labelled as what they are: Custom Uploader, WebDAV or SFTP.
+## 0.1.2
+
+- Destinations from the Aktar app that aren't S3 buckets are labelled as what they are: Custom Uploader, WebDAV or SFTP, and with Aktar for Mac 0.28.0 / Windows and Linux 0.22.0 also FTP, FTPS, SCP, Nextcloud, GitHub, Immich, pCloud, Folder and Imgur.
 
 ## 0.1.1
 

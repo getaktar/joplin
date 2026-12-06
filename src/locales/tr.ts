@@ -33,6 +33,7 @@ export const TR: Record<string, string> = {
   'Couldn’t upload {0}: {1}': '{0} yüklenemedi: {1}',
   'Couldn’t upload {0}: {1} It’s attached to the note instead.': '{0} yüklenemedi: {1} Bunun yerine nota ek olarak eklendi.',
   'Custom Uploader': 'Özel Yükleyici',
+  'Folder': 'Klasör',
   'Destination': 'Hedef',
   'Disconnect from the Aktar app': 'Aktar uygulamasıyla bağlantıyı kes',
   'Disconnected from the Aktar app.': 'Aktar uygulamasıyla bağlantı kesildi.',
