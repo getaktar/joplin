@@ -160,6 +160,8 @@ test('the CLI connection file, token format and port', () => {
   assert.equal(cliConfigPath('win32', { APPDATA: 'C:\\Users\\a\\AppData\\Roaming' }, 'C:\\Users\\a').endsWith('cli.json'), true);
   assert.equal(isAppToken('0123456789abcdef0123456789abcdef'), true);
   assert.equal(isAppToken('not a token'), false);
+  assert.equal(isAppToken('akt_' + 'Ab9_-'.repeat(8) + 'xyz'), true);
+  assert.equal(isAppToken('akt_short'), false);
   assert.equal(validPort('47913'), 47913);
   assert.equal(validPort(70000), 47913);
 });

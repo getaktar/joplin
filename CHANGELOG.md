@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- **A token of its own:** newer Aktar apps can give each plugin its own token, which can be revoked without touching the others. The plugin now takes those tokens (`akt_...`) and names its token by its id when it checks that the app is Aktar, so an app with several tokens proves itself with this one. Older apps ignore the id and work as before.
+
 ## 0.1.2
 
 - Destinations from the Aktar app that aren't S3 buckets are labelled as what they are: Custom Uploader, WebDAV or SFTP, and with Aktar for Mac 0.28.0 / Windows and Linux 0.22.0 also FTP, FTPS, SCP, Nextcloud, GitHub, Immich, pCloud, Folder and Imgur.

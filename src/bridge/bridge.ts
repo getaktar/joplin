@@ -55,9 +55,9 @@ export function appKindName(kind: string | undefined, provider?: string): string
   }
 }
 
-/** Only the token format the apps hand out: hex, 32 to 128 characters. */
+/** Only the token formats the apps hand out: hex, 32 to 128 characters (the Default token), or `akt_` and 43 base64url characters (a token of its own). */
 export function isAppToken(text: string): boolean {
-  return /^[0-9a-f]{32,128}$/i.test(text.trim());
+  return /^(?:[0-9a-f]{32,128}|akt_[A-Za-z0-9_-]{43})$/i.test(text.trim());
 }
 
 export function validPort(value: unknown): number {
