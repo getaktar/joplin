@@ -22,7 +22,7 @@ importers:
         version: 0.28.2
       tar:
         specifier: ^8.1.3
-        version: 8.1.3
+        version: 8.1.6
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -332,8 +332,8 @@ packages:
   style-mod@4.1.5:
     resolution: {integrity: sha512-WQ2llCZa9sZSkJA+aOwpg5DkfbAXFKGh//t3MRTBeruFiSBC+GXUmbBzrw3bXyboCWAbtCW9InDfBsXrRD/rAg==}
 
-  tar@8.1.3:
-    resolution: {integrity: sha512-fHIMw03Uyq1N9ZKZhNjz3lEgr/vvZ8FtkVMxkXVSNFnNGZiSeEelLsP3RkVEq8kZbyT7u8schJSKAuMZpyOIEg==}
+  tar@8.1.6:
+    resolution: {integrity: sha512-OVLuLW96E2xmF6Ch6ej2wp8l0weK3i/fqilEyzsk59B3lCIOEXo4UvM4nTJ/Im2n9f+7MnJTzDY3BItdNkt/+Q==}
     engines: {node: '>=22'}
 
   typescript@7.0.2:
@@ -539,7 +539,7 @@ snapshots:
 
   style-mod@4.1.5: {}
 
-  tar@8.1.3: {}
+  tar@8.1.6: {}
 
   typescript@7.0.2:
     optionalDependencies:
