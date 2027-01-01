@@ -8,6 +8,7 @@ import { base64ToBytes } from './base64.ts';
 import { AppBridge, appKindName, isAppToken, validPort } from './bridge/bridge.ts';
 import { DEFAULT_PORT } from './bridge/appClient.ts';
 import { cliConfigPath } from './bridge/cliConfig.ts';
+import { FILES_AT_ONCE, runLimited } from './core/batch.ts';
 import { t } from './core/i18n.ts';
 import type { NoteContext } from './core/objectKey.ts';
 import { looksLikeTransferLink } from './core/transfer.ts';
@@ -382,19 +383,19 @@ joplin.plugins.register({
       }
       const paths = await joplin.views.dialogs.showOpenDialog({ properties: ['openFile', 'multiSelections'] });
       if (!paths?.length) return;
-      const links: string[] = [];
-      for (const path of paths) {
+      const replies = new Array<string>(paths.length).fill('');
+      await runLimited(paths, FILES_AT_ONCE, async (path, index) => {
         const filename = basename(path);
         let data: Uint8Array;
         try {
           data = new Uint8Array(await fs.readFile(path));
         } catch {
           void toast(t('Couldn’t read {0}.', filename), ToastType.Error);
-          continue;
+          return;
         }
-        const reply = await uploadOne(filename, data, note);
-        if (reply.text) links.push(reply.text);
-      }
+        replies[index] = (await uploadOne(filename, data, note)).text;
+      });
+      const links = replies.filter(Boolean);
       if (links.length) await joplin.commands.execute('insertText', links.join('\n'));
     };
 

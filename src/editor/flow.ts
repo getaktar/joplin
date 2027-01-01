@@ -1,3 +1,4 @@
+import { FILES_AT_ONCE, runLimited, Turns } from '../core/batch.ts';
 import { errorMessage } from '../core/types.ts';
 import { t } from '../core/i18n.ts';
 import { marker, newMarkerId } from '../links.ts';
@@ -41,7 +42,8 @@ export interface FlowResult {
 /**
  * Files into a note: markers go in at once, one per line, and each one is
  * replaced when its file is done, by its link or by what went wrong.
- * Files go up one after another, so links keep the order they were given in.
+ * A few files go up at once; every link lands on its own marker, so they
+ * keep the order they were given in.
  */
 export async function uploadIntoEditor(files: IncomingFile[], editor: MarkerEditor, handlers: FlowHandlers): Promise<FlowResult> {
   const marked: MarkedFile[] = files.map((file) => ({ filename: file.filename, read: () => file.read(), id: newMarkerId() }));
@@ -49,7 +51,9 @@ export async function uploadIntoEditor(files: IncomingFile[], editor: MarkerEdit
   await editor.insert(marked.map((file) => marker(file.id, t('Uploading {0}…', file.filename))).join('\n'));
 
   const result: FlowResult = { uploaded: 0, failed: 0 };
-  for (const file of marked) {
+  // One change to the note at a time: a block is read, changed and written back.
+  const edits = new Turns();
+  await runLimited(marked, FILES_AT_ONCE, async (file) => {
     let data: Uint8Array | null = null;
     let text: string;
     let uploaded = false;
@@ -67,7 +71,9 @@ export async function uploadIntoEditor(files: IncomingFile[], editor: MarkerEdit
         text = marker(file.id, t('Couldn’t upload {0}: {1}', file.filename, errorMessage(error)));
       }
     }
-    if (!(await editor.replace(file.id, text))) await handlers.gone(file, text, uploaded);
-  }
+    await edits.take(['note'], async () => {
+      if (!(await editor.replace(file.id, text))) await handlers.gone(file, text, uploaded);
+    });
+  });
   return result;
 }

@@ -79,6 +79,37 @@ test('pasted files become links in order, failures are kept and marked', async (
   assert.match(editor.text, /^Note: !\[a\]\(https:\/\/f\.example\.com\/a\.png\)\n`Upload failed: b\.txt \[aktar:[0-9a-f]{8}\]`\n!\[c\]\(https:\/\/f\.example\.com\/c\.png\)$/);
 });
 
+test('a few files go up at once, and the note is changed one link at a time', async () => {
+  // Reads, waits and writes back, as a real note does: changes that overlap would lose links.
+  let text = '';
+  const editor: MarkerEditor = {
+    insert: async (added) => void (text += added),
+    replace: async (id, link) => {
+      const read = text;
+      await new Promise((resolve) => setTimeout(resolve, 3));
+      const next = replaceMarker(read, id, link);
+      if (next !== null) text = next;
+      return next !== null;
+    },
+  };
+  let running = 0;
+  let most = 0;
+  const names = ['a.txt', 'b.txt', 'c.txt', 'd.txt', 'e.txt', 'f.txt'];
+  const result = await uploadIntoEditor(names.map((name) => file(name)), editor, {
+    upload: async (f) => {
+      most = Math.max(most, ++running);
+      await new Promise((resolve) => setTimeout(resolve, 2));
+      running--;
+      return f.filename;
+    },
+    failed: async () => assert.fail('nothing failed'),
+    gone: async () => assert.fail('no marker was deleted'),
+  });
+  assert.deepEqual(result, { uploaded: 6, failed: 0 });
+  assert.equal(most, 3);
+  assert.equal(text, names.join('\n'));
+});
+
 test('a deleted marker hands the link over instead of losing it', async () => {
   const editor = textEditor();
   const handed: string[] = [];

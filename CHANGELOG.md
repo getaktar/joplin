@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- **Several files at once:** three files go up side by side instead of one after another. Links keep the order the files were given in, and files with the same name still get names of their own.
+- **Large files are faster:** three parts of a file go up at the same time. When one fails for good, nothing new starts and the upload is given up only after the parts on their way are done.
+
 ## 0.1.3
 
 ### Added
